@@ -14,7 +14,7 @@ public final class SistemLostFound {
     private final Map<String,Laporan> laporan=new LinkedHashMap<>();
     private final Map<String,Klaim> klaim=new LinkedHashMap<>();
     private final Map<String,Rating> rating=new LinkedHashMap<>();
-    private final Set<String> aktif=new HashSet<>(), nomorInduk=new HashSet<>();
+    private final Set<String> nomorInduk=new HashSet<>();
     private final List<Notifikasi> notifikasi=new ArrayList<>();
     private int urutanKategori=1, urutanLokasi=1;
 
@@ -49,10 +49,10 @@ public final class SistemLostFound {
     }
     public Pengguna masuk(String email,String password) {
         for(Pengguna u:pengguna.values()) {
-            if(u.email().equalsIgnoreCase(email.strip()) && (u instanceof Admin || aktif.contains(u.id()))
+            if(u.email().equalsIgnoreCase(email.strip())
                 && u.login(email.strip(),password)) return u;
         }
-        throw new IllegalArgumentException("Email atau kata sandi salah, atau akun belum diaktifkan.");
+        throw new IllegalArgumentException("Email atau kata sandi salah.");
     }
     private void sesi(Pengguna u,boolean petugas) {
         if(u==null || pengguna.get(u.id())!=u || !u.sedangLogin() || (u instanceof Admin)!=petugas)
@@ -99,11 +99,6 @@ public final class SistemLostFound {
         sesi(u,false);
         if(notifikasi.stream().anyMatch(n->n.penerima()==u && !n.dibaca())) catat("DIBACA",u.id());
     }
-    public void aktifkan(Pengguna u,String id) throws IOException {
-        sesi(u,true);
-        if(!(pilih(pengguna,id) instanceof Pelapor)) throw new IllegalArgumentException("Pilih pelapor.");
-        catat("AKTIF",id);
-    }
     public void profil(Pengguna u,String nama,String wa) throws IOException {
         sesi(u,u instanceof Admin);
         catat("PROFIL",u.id(),wajib(nama),wajib(wa));
@@ -113,7 +108,8 @@ public final class SistemLostFound {
         if (!u.cocokPassword(lama)) throw new IllegalArgumentException("Kata sandi lama salah.");
         catat("SANDI",u.id(),Kredensial.simpan(baru));
     }
-    public void lapor(Pengguna u,boolean hilang,String nama,String deskripsi,String kat,String lok,LocalDate tanggal) throws IOException {
+    // Pengajuan paralel berbagi satu jurnal; alokasi ID, pencocokan, dan simpan satu laporan berjalan utuh.
+    public synchronized void lapor(Pengguna u,boolean hilang,String nama,String deskripsi,String kat,String lok,LocalDate tanggal) throws IOException {
         sesi(u,false);
         pilih(kategori,kat); pilih(lokasi,lok);
         if(tanggal.isAfter(LocalDate.now(java.time.ZoneId.of("Asia/Jakarta")))) throw new IllegalArgumentException("Tanggal di masa depan.");
@@ -140,7 +136,7 @@ public final class SistemLostFound {
         sesi(u,admin);
         List<String> hasil=new ArrayList<>();
         if(admin) for(Pengguna p:pengguna.values()) if(p instanceof Pelapor m)
-            hasil.add(m.id()+" "+m.nama()+" NIM "+m.nim()+" "+(aktif.contains(m.id())?"aktif":"menunggu aktivasi"));
+            hasil.add(m.id()+" "+m.nama()+" NIM "+m.nim()+" "+"aktif");
         for(Laporan l:laporan.values()) if(admin || l.pelapor()==u) hasil.add(l.ringkasan());
         for(Klaim k:klaim.values()) if(admin || k.hilang().pelapor()==u || k.temuan().pelapor()==u) {
             hasil.add(k.ringkasan());
@@ -157,7 +153,7 @@ public final class SistemLostFound {
                 Pengguna p=a[0].equals("ADMIN")?new Admin(id,a[1],a[2],a[4],true):new Pelapor(id,a[1],a[2],a[4],a[3]);
                 pengguna.put(id,p); nomorInduk.add(a[3]);
             }
-            case "AKTIF" -> aktif.add(a[1]);
+            case "AKTIF" -> { /* Catatan aktivasi dari versi lama. */ }
             case "PROFIL" -> pilih(pengguna,a[1]).updateProfil(a[2],a[3]);
             case "SANDI" -> pilih(pengguna,a[1]).gantiHash(a[2]);
             case "KATEGORI" -> {

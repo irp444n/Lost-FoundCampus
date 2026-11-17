@@ -8,6 +8,6 @@ public final class Admin extends Pengguna {
         if (!aktif) { logout(); return false; }
         return super.login(email,password);
     }
-    @Override public String tampilkanMenu() { return "1 Semua laporan dan klaim | 2 Setujui | 3 Tolak | 4 Serah terima | 5 Tambah kategori | 6 Tambah lokasi | 7 Aktivasi mahasiswa | 8 Kelola pilihan | 0 Keluar"; }
+    @Override public String tampilkanMenu() { return "1 Semua laporan dan klaim | 2 Setujui | 3 Tolak | 4 Serah terima | 5 Tambah kategori | 6 Tambah lokasi | 7 Kelola pilihan | 0 Keluar"; }
 }
 

@@ -19,9 +19,7 @@ public class UIController {
         try {
             if(!password.equals(confirmPassword)) throw new IllegalArgumentException("Konfirmasi kata sandi tidak cocok.");
             registration.register(fullName,email,whatsapp,reporterType,studentNumber,unit,password);
-            redirect.addFlashAttribute("successMessage",registration.requiresApproval()
-                ? "Pendaftaran tersimpan. Hubungi petugas layanan kampus untuk pemeriksaan identitas dan aktivasi akun."
-                : "Akun berhasil dibuat. Silakan masuk.");
+            redirect.addFlashAttribute("successMessage","Akun kamu sudah aktif. Silakan masuk.");
             return "redirect:/login";
         } catch(IllegalArgumentException ex) { model.addAttribute("errorMessage",ex.getMessage()); }
           catch(DataIntegrityViolationException ex) { model.addAttribute("errorMessage","Email atau nomor induk sudah terdaftar."); }

@@ -2,12 +2,18 @@
 
 Mode konsol mengikuti Bab III Laporan PBO. Skema SQL mengikuti Bab III Laporan Basis Data. Keduanya dapat dipresentasikan dari folder proyek yang sudah terbuka di VS Code.
 
+## Demo Swing dan multithreading
+
+Untuk pertemuan 12, buat akun pelapor serta laporan contoh lewat konsol di bawah. Catat ID dari **Riwayat**, lalu keluar dari konsol agar jurnal dapat dibuka oleh Swing. Klik **Jalankan-Swing.bat**, masuk memakai akun praktikum yang sama, masukkan ID tersebut dan tekan **Cari Status**. Tekan **Reset** untuk mengosongkan formulir. Login berjalan melalui SwingWorker, sedangkan pembaruan komponen dijalankan pada Event Dispatch Thread. Akun web MySQL digunakan di web. Untuk demo desktop, konsol dan Swing membaca jurnal yang sama.
+
+Untuk pertemuan 11, klik **Demo-Thread.bat**. Dua thread melaporkan barang yang sama sebagai kehilangan dan temuan. CountDownLatch mengizinkan kedua pekerja mulai, synchronized pada lapor() melindungi pembentukan pasangan, dan join() menunggu keduanya selesai. Program membuka kembali jurnal simulasi dan memeriksa bahwa hanya ada satu klaim. Urutan nomor LH dan LT dapat berbeda antarpercobaan.
+
 ## Menjalankan konsol
 
 Gunakan JDK 21 atau lebih baru. Untuk pertama kali, buka **Buat-Petugas-Konsol.bat** di folder ini. Isi nama, email, NIP dan kata sandi petugas. Untuk sesi berikutnya, buka **Jalankan-Konsol.bat**. Kedua pintasan memakai pustaka standar Java, mengompilasi untuk Java 21 dan menjalankan `com.lostfound.Main` dengan assertion aktif. Dari terminal PowerShell di folder yang berisi pom.xml, perintah yang setara adalah `.\praktikum\konsol.ps1 -Petugas` atau `.\praktikum\konsol.ps1`.
 
 1. Daftarkan dua pelapor dengan alamat berbeda pada domain student.uns.ac.id.
-2. Masuk sebagai petugas. Pilihan 1 menunjukkan ID pelapor dan NIM. Setelah memeriksa identitas, aktifkan kedua akun melalui pilihan 7.
+2. Masuk sebagai petugas. Pilihan 1 menunjukkan ID pelapor dan NIM. Akun pelapor sudah aktif sejak pendaftaran.
 3. Dengan akun pertama, pilih **Lapor hilang**. Dengan akun kedua, pilih **Lapor temuan**. Masukkan kategori dan lokasi yang ditampilkan, misalnya KT01 dan LK01.
 4. Buka **Riwayat** untuk melihat kode klaim dan notifikasi. Pemilik memasukkan bukti melalui menu **Bukti klaim**. Petugas membaca bukti melalui daftar klaim.
 5. Petugas menyetujui atau menolak setelah bukti tersedia. Penolakan membuka kembali laporan untuk pasangan lain. Setelah penyerahan fisik, pilih **Serah terima**.
@@ -41,4 +47,4 @@ Web memakai kelas Spring Boot, migrasi dan penyimpanan yang sudah ada. Web dan k
 
 DDL praktikum mengikuti struktur fisik laporan. Database operasional web masih menggunakan tabel report untuk dua jenis laporan, master_option untuk kategori/lokasi, serta tabel foto dan audit tambahan. Jangan menjalankan skema.sql sebagai migrasi web. Status Pending/Disetujui/Ditolak di DDL menyatakan keputusan verifikasi, sedangkan aplikasi juga mencatat selesainya serah terima.
 
-Versi ini memetakan perilaku inti laporan sementara, dengan beberapa penyesuaian. Penyimpanan konsol memakai satu jurnal, akun mahasiswa perlu aktivasi petugas, dan data untuk foto barang diunggah lewat web. Materi lanjutan dan keputusan yang belum final tetap dapat ditambahkan tanpa mengubah laporan sumber.
+Versi ini memetakan perilaku inti laporan sementara, dengan beberapa penyesuaian. Penyimpanan konsol memakai satu jurnal, akun mahasiswa langsung aktif saat terdaftar, dan data untuk foto barang diunggah lewat web. Materi lanjutan dan keputusan yang belum final tetap dapat ditambahkan tanpa mengubah laporan sumber.

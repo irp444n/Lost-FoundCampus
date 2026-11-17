@@ -1,6 +1,6 @@
 # Menjalankan CampusFound UNS
 
-Untuk presentasi mata kuliah, lihat [mode konsol PBO dan DDL Basis Data](praktikum/README.md). Pada web, pemilik juga dapat memberi rating 1–5 setelah serah terima.
+Untuk versi final di Windows ikuti [cara menjalankan web dengan Laragon dan mengelola database lewat HeidiSQL](laragon/README.md). Untuk presentasi tersedia [pemetaan kedua RPS dan urutan demo](PRESENTASI-RPS.md), [praktikum Swing dan thread](praktikum/README.md), serta [lab SQL](basis-data/README.md).
 
 ## Lingkungan lokal
 
@@ -31,20 +31,20 @@ Isi environment variable melalui terminal atau pengelola secret sebelum menjalan
 
 ### Pendaftaran mahasiswa
 
-Domain default adalah `student.uns.ac.id` dan pencocokan domain bersifat tepat, bukan suffix bebas. Akun baru berstatus nonaktif sampai petugas memeriksa NIM/KTM melalui prosedur kampus lalu menekan **Aktifkan** di **Panel petugas → Pengguna**. Nama, NIM, unit, dan kontak tersedia untuk petugas.
+Domain default adalah `student.uns.ac.id` dan pencocokan domain bersifat tepat, bukan suffix bebas. Akun baru langsung aktif setelah pendaftaran berhasil. Nama, NIM, unit, dan kontak tersedia untuk petugas.
 
-Validasi format domain **bukan verifikasi kepemilikan email**. Pemeriksaan identitas manual merupakan kontrol operasional yang wajib sampai integrasi SSO/email tersedia. Jangan menonaktifkan `REGISTRATION_REQUIRES_APPROVAL` pada layanan publik. Pada tes otomatis, domain dibuka dan approval dinonaktifkan khusus profil `test`.
+Validasi format domain memeriksa domain alamat yang didaftarkan.
 
 ## Alur penggunaan
 
 1. Petugas menyesuaikan kategori dan nama gedung melalui **Kategori & lokasi**. Data awal lokasi bersifat umum, bukan daftar gedung UNS yang telah diverifikasi.
-2. Mahasiswa mendaftar, petugas memeriksa identitas dan mengaktifkan akun.
+2. Mahasiswa mendaftar dan langsung dapat masuk.
 3. Pelapor membuat laporan kehilangan atau penemuan. Penemuan wajib memiliki foto dan catatan penyimpanan.
 4. Sistem menyimpan laporan dan saran kecocokan; kedua pihak mendapat notifikasi.
 5. Pemilik memilih laporan kehilangan miliknya saat mengajukan klaim pada barang temuan. Bukti harus 30–2000 karakter.
 6. Kedua laporan dikunci selama klaim berlangsung. Petugas membandingkan bukti dengan ciri rahasia penemu.
 7. Penolakan harus disertai alasan dan membuka kembali kedua laporan. Pengaju dapat menarik klaim yang belum diperiksa.
-8. Setelah disetujui, pihak terkait dapat melihat kontak. Serah terima berlangsung offline. Petugas memasukkan nama penerima dan menandai selesai.
+8. Setelah disetujui, pemilik dan penemu dapat melihat kontak atau berkirim pesan di halaman klaim untuk menyepakati serah terima. Penerima pesan mendapat notifikasi. Petugas mencatat nama penerima dan menyelesaikan klaim. Riwayat percakapan tetap bisa dibaca oleh kedua peserta.
 9. Laporan selesai/dibatalkan hilang dari pencarian publik dan tetap tersedia di riwayat sesuai hak akses.
 
 Pasangan laporan yang pernah diklaim tidak dapat diajukan ulang secara mandiri. Pengajuan ulang oleh petugas belum disediakan di versi ini; verifikasi bukti secara teliti sebelum menolak.
@@ -68,7 +68,7 @@ mvn -B -ntp verify
 java -jar target/campus-0.0.1-SNAPSHOT.jar
 ```
 
-Tes integrasi memeriksa registrasi/login, domain UNS/approval, CSRF, otorisasi, validasi foto, kerahasiaan dan escaping, edit/version, pencarian/paginasi, pencocokan, transisi klaim, klaim bersamaan, aktivasi akun, serta rendering halaman. Tes rate limiter memastikan respons 429 dan Retry-After.
+Tes integrasi memeriksa registrasi/login, domain UNS, CSRF, otorisasi, validasi foto, kerahasiaan dan escaping, edit/version, pencarian/paginasi, pencocokan, transisi klaim, klaim bersamaan, aktivasi akun, serta rendering halaman. Tes rate limiter memastikan respons 429 dan Retry-After.
 
 Profil test menggunakan H2 in-memory. Untuk menguji MySQL, siapkan **database kosong khusus tes**, lalu set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, dan `SPRING_DATASOURCE_PASSWORD` sebelum menjalankan `mvn test`. **Jangan arahkan tes ke database produksi**; tes menghapus data fixture.
 
@@ -92,7 +92,6 @@ Konfigurasi produksi tidak mempunyai kredensial database default:
 | DB_PASSWORD | Secret database |
 | ADMIN_EMAIL / ADMIN_PASSWORD | Bootstrap petugas pertama |
 | ALLOWED_EMAIL_DOMAINS | student.uns.ac.id |
-| REGISTRATION_REQUIRES_APPROVAL | true |
 | MATCH_THRESHOLD | 50 (0–100) |
 | PORT | 8080 |
 
@@ -128,7 +127,7 @@ Versi awal memakai `ddl-auto=update` dan tabel akun tanpa riwayat Flyway. Jangan
 - Dua mahasiswa dengan akun berbeda berhasil membuat laporan, mendapat kecocokan, dan menyelesaikan klaim melalui akun petugas.
 - Petugas dapat menolak dengan alasan, dan kedua laporan terbuka lagi.
 - Pengguna lain tidak dapat melihat bukti, ciri rahasia, maupun kontak sebelum berhak.
-- Aktivasi akun dilakukan setelah pemeriksaan identitas; nama gedung, lokasi penitipan, jam layanan, dan petugas telah disepakati.
+- Nama gedung, lokasi penitipan, jam layanan, dan petugas telah disepakati.
 - HTTPS, database produksi, pemantauan error, prosedur pemulihan akun, backup/restore, serta retensi data telah disiapkan.
 - Uji melalui ponsel kampus dan lakukan uji beban sesuai jumlah pengguna. Target performa PRD belum dinyatakan tercapai tanpa pengukuran.
 

@@ -14,4 +14,19 @@
     <button class="btn" type="submit">Simpan penilaian</button>
   </form>
 </section>
+<section class="panel" id="percakapan" th:if="${percakapan != null}">
+  <h2>Percakapan serah terima</h2>
+  <a th:if="${percakapan.sebelum() != null}" th:href="@{/klaim/{id}(id=${claim.id},sebelum=${percakapan.sebelum()})} + '#percakapan'">Pesan sebelumnya</a>
+  <a th:if="${param.sebelum != null}" th:href="@{/klaim/{id}(id=${claim.id})} + '#percakapan'">Pesan terbaru</a>
+  <p class="muted" th:if="${percakapan.daftar().isEmpty()}">Belum ada pesan.</p>
+  <article th:each="p : ${percakapan.daftar()}" class="private-box">
+    <strong th:text="${p.nama()}"></strong>
+    <time class="small muted" th:text="${#temporals.format(p.dikirim(),'dd MMM yyyy HH:mm')}"></time>
+    <p class="description" th:text="${p.isi()}"></p>
+  </article>
+  <form th:if="${claim.status.name() == 'APPROVED'}" method="post" th:action="@{/klaim/{id}/pesan(id=${claim.id})}">
+    <div class="field"><label for="isi">Pesan untuk menyepakati serah terima</label><textarea id="isi" name="isi" maxlength="1000" required></textarea></div>
+    <button class="btn" type="submit">Kirim pesan</button>
+  </form>
+</section>
 </main><footer th:replace="~{fragments :: footer}"></footer></body></html>

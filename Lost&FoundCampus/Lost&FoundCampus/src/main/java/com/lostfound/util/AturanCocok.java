@@ -25,6 +25,7 @@ public final class AturanCocok {
         if (Math.abs(ChronoUnit.DAYS.between(tanggalHilang,tanggalTemuan))<=7) {
             skor++; alasan.add("Selisih maksimal tujuh hari (+1)");
         }
+        assert skor >= 0 && skor <= 6 : "Skor di luar rentang bobot pencocokan";
         return new Hasil(skor,String.join(" · ",alasan));
     }
 }

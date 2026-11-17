@@ -38,7 +38,7 @@ public final class Main {
     }
     private void daftar(boolean admin) throws IOException {
         sistem.daftar(admin,baca("Nama"),baca("Email"),baca("NIM/NIP"),password());
-        System.out.println(admin?"Petugas dibuat.":"Terdaftar. Tunggu aktivasi petugas.");
+        System.out.println(admin?"Petugas dibuat.":"Terdaftar. Akun sudah aktif. Silakan masuk.");
     }
     private void jalankan() throws IOException {
         while(true) {
@@ -93,8 +93,7 @@ public final class Main {
             case "4" -> sistem.serahkan(u,baca("ID klaim"));
             case "5" -> sistem.tambahKategori(u,baca("Nama kategori"));
             case "6" -> sistem.tambahLokasi(u,baca("Gedung"),baca("Lantai"),baca("Area"));
-            case "7" -> sistem.aktifkan(u,baca("ID pelapor setelah pemeriksaan NIM"));
-            case "8" -> {
+            case "7" -> {
                 sistem.pilihan().forEach(System.out::println);
                 switch(baca("1 Ubah kategori | 2 Ubah lokasi | 3 Hapus pilihan")) {
                     case "1" -> sistem.ubahKategori(u,baca("ID kategori"),baca("Nama baru"));

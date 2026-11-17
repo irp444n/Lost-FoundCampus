@@ -49,6 +49,23 @@ class CampusIntegrationTest {
     @Autowired MatchingService matching;
     @Autowired ReportSearch search;
     private Pengguna owner,finder,stranger,admin;
+    @Test void percakapanTerbatasPadaPesertaSetelahPersetujuan() throws Exception {
+        Claim c = claim();
+        String detail = "/klaim/" + c.getId();
+        String kirim = detail + "/pesan";
+        mvc.perform(post(kirim).with(user(owner.getEmail())).with(csrf()).param("isi","Sebelum disetujui"))
+            .andExpect(status().isBadRequest());
+        claimService.act(c.getId(),"approve","","",admin);
+        mvc.perform(post(kirim).with(user(stranger.getEmail())).with(csrf()).param("isi","Pesan luar"))
+            .andExpect(status().isForbidden());
+        mvc.perform(post(kirim).with(user(owner.getEmail())).with(csrf()).param("isi","Sampai di <lobi>"))
+            .andExpect(redirectedUrl(detail+"#percakapan"));
+        mvc.perform(get(detail).with(user(finder.getEmail()))).andExpect(content().string(containsString("Sampai di &lt;lobi&gt;")));
+        mvc.perform(get(detail).with(user(admin.getEmail()).roles("ADMIN"))).andExpect(content().string(not(containsString("Sampai di"))));
+        claimService.act(c.getId(),"complete","","Pemilik",admin);
+        mvc.perform(post(kirim).with(user(finder.getEmail())).with(csrf()).param("isi","Sudah selesai"))
+            .andExpect(status().isBadRequest());
+    }
     private String hash;
     private Long category,location;
 
@@ -89,12 +106,12 @@ class CampusIntegrationTest {
         mvc.perform(post("/logout").with(user(owner.getEmail())).with(csrf())).andExpect(redirectedUrl("/login?logout"));
     }
     @Test @org.springframework.transaction.annotation.Transactional
-    void unsRegistrationRequiresExactDomainAndStaffApproval() {
-        var unsRegistration=new RegistrationService(users,reporters,encoder,"student.uns.ac.id",true);
+    void unsRegistrationRequiresExactDomainAndActivatesAccount() {
+        var unsRegistration=new RegistrationService(users,reporters,encoder,"student.uns.ac.id");
         assertThatThrownBy(()->unsRegistration.register("Test","test@student.uns.ac.id.evil.test","081234567890","mahasiswa","UNS001","Informatika","ValidPass123"))
             .isInstanceOf(IllegalArgumentException.class);
         unsRegistration.register("Test","TEST@STUDENT.UNS.AC.ID","081234567890","mahasiswa","UNS001","Informatika","ValidPass123");
-        assertThat(users.findByEmailIgnoreCase("test@student.uns.ac.id").orElseThrow().getStatusAkun()).isEqualTo("nonaktif");
+        assertThat(users.findByEmailIgnoreCase("test@student.uns.ac.id").orElseThrow().getStatusAkun()).isEqualTo("aktif");
     }
     @Test void realLoginRejectsBadPasswordAndInactiveAccount() throws Exception {
         mvc.perform(post("/login").with(csrf()).param("email",owner.getEmail()).param("password","wrong"))
@@ -116,6 +133,8 @@ class CampusIntegrationTest {
         assertThat(saved.getNoWhatsapp()).isEqualTo("6281234567890");
         assertThat(encoder.matches("SecurePass123",saved.getPasswordHash())).isTrue();
         assertThat(reporters.existsByNomorInduk("NIM001")).isTrue();
+        mvc.perform(post("/login").with(csrf()).param("email",saved.getEmail()).param("password","SecurePass123"))
+            .andExpect(redirectedUrl("/riwayat"));
         long count=users.count();
         assertThatThrownBy(()->registration.register("Other","other@campus.test","081234567890","mahasiswa","NIM001","Unit","ValidPass123"))
             .isInstanceOf(IllegalArgumentException.class);

@@ -14,12 +14,9 @@ public class RegistrationService {
     private final PelaporRepository reporters;
     private final PasswordEncoder encoder;
     private final Set<String> allowedDomains;
-    private final boolean requiresApproval;
     public RegistrationService(PenggunaRepository users, PelaporRepository reporters, PasswordEncoder encoder,
-                               @Value("${app.allowed-email-domains:}") String domains,
-                               @Value("${app.registration-requires-approval:true}") boolean requiresApproval) {
+                               @Value("${app.allowed-email-domains:}") String domains) {
         this.users=users; this.reporters=reporters; this.encoder=encoder;
-        this.requiresApproval=requiresApproval;
         allowedDomains=new HashSet<>();
         for (String domain: domains.split(",")) if (!domain.isBlank()) allowedDomains.add(domain.strip().toLowerCase(Locale.ROOT));
     }
@@ -44,7 +41,6 @@ public class RegistrationService {
         if (users.existsByEmailIgnoreCase(email) || reporters.existsByNomorInduk(number))
             throw new IllegalArgumentException("Email atau nomor induk sudah terdaftar.");
         Pengguna user=new Pengguna(nama,email,encoder.encode(password),whatsapp);
-        if (requiresApproval) user.setStatusAkun("nonaktif");
         users.save(user);
         reporters.saveAndFlush(new Pelapor(user,type,number,unit));
     }
@@ -53,5 +49,4 @@ public class RegistrationService {
             throw new IllegalArgumentException("Lengkapi semua data dan periksa panjang isian.");
         return value.strip();
     }
-    public boolean requiresApproval() { return requiresApproval; }
 }

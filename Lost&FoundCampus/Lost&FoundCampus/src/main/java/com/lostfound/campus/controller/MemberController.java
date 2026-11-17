@@ -15,9 +15,12 @@ import java.util.List;
 public class MemberController {
     private final Accounts accounts;private final ReportSearch search;private final ReportController reportViews;
     private final RatingService ratings;
+    private final PercakapanKlaim percakapan;
     private final ClaimRepository claims;private final ClaimService claimService;private final NotificationRepository notifications;
     public MemberController(Accounts accounts,ReportSearch search,ReportController reportViews,ClaimRepository claims,
-                            ClaimService claimService,NotificationRepository notifications,RatingService ratings) {
+                            ClaimService claimService,NotificationRepository notifications,RatingService ratings,
+                            PercakapanKlaim percakapan) {
+        this.percakapan=percakapan;
         this.ratings=ratings;
         this.accounts=accounts;this.search=search;this.reportViews=reportViews;this.claims=claims;this.claimService=claimService;this.notifications=notifications;
     }
@@ -39,13 +42,19 @@ public class MemberController {
             return "redirect:/laporan/"+foundId;
         }
     }
-    @GetMapping("/klaim/{id}") public String claim(@PathVariable Long id,Authentication auth,Model model) {
+    @GetMapping("/klaim/{id}") public String claim(@PathVariable Long id,@RequestParam(required=false) Long sebelum,Authentication auth,Model model) {
         Pengguna user=accounts.require(auth);Claim c=claimService.get(id);claimService.requireVisible(c,user);
         model.addAttribute("claim",c);
+        if (percakapan.dapatMembaca(c,user)) model.addAttribute("percakapan",percakapan.baca(c,user,sebelum));
         model.addAttribute("rating",ratings.lihat(id).orElse(null));
         model.addAttribute("claimant",c.getLost().getOwner().getIdPengguna().equals(user.getIdPengguna()));
         model.addAttribute("showContacts",user.isAdmin() || c.getStatus()==ClaimStatus.APPROVED || c.getStatus()==ClaimStatus.COMPLETED);
         return "klaim";
+    }
+    @PostMapping("/klaim/{id}/pesan")
+    public String kirimPesan(@PathVariable long id, @RequestParam String isi, Authentication auth) {
+        percakapan.kirim(id, accounts.require(auth), isi);
+        return "redirect:/klaim/" + id + "#percakapan";
     }
     @PostMapping("/klaim/{id}/rating")
     public String rate(@PathVariable Long id,@RequestParam int skor,@RequestParam(defaultValue="") String ulasan,

@@ -23,7 +23,6 @@ class AlurPraktikumTest {
         s.daftar(false,"Pemilik","a@student.uns.ac.id","001",password);
         s.daftar(false,"Penemu","b@student.uns.ac.id","002",password);
         var admin=s.masuk("admin@uns.ac.id",password);
-        s.aktifkan(admin,"PGN2"); s.aktifkan(admin,"PGN3");
         var a=s.masuk("a@student.uns.ac.id",password);
         var b=s.masuk("b@student.uns.ac.id",password);
         LocalDate d=LocalDate.of(2026,1,1);

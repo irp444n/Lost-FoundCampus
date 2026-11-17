@@ -1,0 +1,8 @@
+target
+apache-maven-*
+maven.zip
+.m2
+.env
+data
+.git
+*.log

@@ -32,6 +32,10 @@ public class Pelapor {
 
     protected Pelapor() {
     }
+    public Long getIdPengguna() { return idPengguna; }
+    public String getNomorInduk() { return nomorInduk; }
+    public String getUnitAsal() { return unitAsal; }
+    public String getTipePelapor() { return tipePelapor; }
 
     public Pelapor(Pengguna pengguna, String tipePelapor, String nomorInduk, String unitAsal) {
         this.pengguna = pengguna;

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title th:text="${title + ' · CampusFound'}">CampusFound</title>
+<meta name="description" content="Layanan laporan barang hilang dan temuan kampus. Cari, laporkan, dan ambil kembali barang melalui verifikasi petugas.">
+<link rel="stylesheet" th:href="@{/assets/app.css}"><script defer th:src="@{/assets/app.js}"></script>
+</head>
+<body>
+<header th:fragment="siteHeader" class="site-header">
+<a class="skip" href="#main">Lewati ke konten</a>
+<nav class="wrap nav" aria-label="Navigasi utama">
+<a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true">LF</span><span>Campus<em>Found</em></span></a>
+<div class="navlinks">
+<a th:href="@{/}">Cari barang</a><a th:href="@{/lapor}">Buat laporan</a>
+<th:block th:if="${viewer != null}">
+<a th:href="@{/riwayat}">Riwayat saya</a><a th:href="@{/notifikasi}">Notifikasi <span class="unread" th:if="${unread > 0}" th:text="${unread}"></span></a>
+<a th:if="${viewer.admin}" th:href="@{/admin}">Panel petugas</a>
+<form th:action="@{/logout}" method="post"><button class="link-button" type="submit">Keluar</button></form>
+</th:block>
+<th:block th:if="${viewer == null}"><a th:href="@{/login}">Masuk</a><a class="btn" th:href="@{/register}">Daftar akun</a></th:block>
+</div></nav></header>
+<div th:fragment="alerts">
+<div role="status" class="notice success" th:if="${successMessage}" th:text="${successMessage}"></div>
+<div role="alert" class="notice error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+</div>
+<footer th:fragment="footer" class="footer"><div class="wrap"><span>CampusFound · Saling bantu, barang kembali.</span><span>Universitas Sebelas Maret · Serah terima melalui petugas.</span></div></footer>
+<article th:fragment="card(r)" class="item-card">
+<div class="card-cover">
+<img th:if="${covers.containsKey(r.id)}" th:src="@{/foto/{id}(id=${covers.get(r.id)})}" th:alt="${'Foto ' + r.title}" loading="lazy">
+<div th:unless="${covers.containsKey(r.id)}" class="placeholder"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M10 15l14-7 14 7v20l-14 7-14-7zM10 15l14 8 14-8M24 23v19M17 11l14 8v8"/></svg><span>Foto belum tersedia</span></div>
+</div>
+<div class="card-body"><div class="card-top"><span class="badge" th:classappend="${r.kind}" th:text="${r.kind.label}"></span><span class="muted small" th:text="${r.code}"></span></div>
+<h3><a th:href="@{/laporan/{id}(id=${r.id})}" th:text="${r.title}"></a></h3>
+<div class="card-meta"><span th:text="${r.category.name}"></span><span th:text="${r.location.name + ' · ' + #temporals.format(r.occurredAt,'dd MMM yyyy')}"></span></div>
+<div class="card-bottom"><span class="badge" th:classappend="${r.status}" th:text="${r.status.label}"></span><a th:href="@{/laporan/{id}(id=${r.id})}" th:aria-label="${'Lihat detail ' + r.title}">Detail →</a></div></div>
+</article>
+<div th:fragment="claimTable" class="table-wrap"><table><thead><tr><th>Klaim</th><th>Barang</th><th>Diajukan</th><th>Status</th></tr></thead>
+<tbody><tr th:each="c : ${claims}"><td><a th:href="@{/klaim/{id}(id=${c.id})}" th:text="${c.code}"></a></td><td th:text="${c.found.title}"></td><td th:text="${#temporals.format(c.createdAt,'dd MMM yyyy HH:mm') + ' WIB'}"></td><td><span class="badge" th:classappend="${c.status}" th:text="${c.status.label}"></span></td></tr>
+<tr th:if="${claims.empty}"><td colspan="4" class="muted">Belum ada klaim pada daftar ini.</td></tr></tbody></table></div>
+<nav th:fragment="adminNav" class="tabs" aria-label="Panel petugas"><a th:href="@{/admin}">Verifikasi klaim</a><a th:href="@{/admin/laporan}">Semua laporan</a><a th:href="@{/admin/master}">Kategori & lokasi</a><a th:href="@{/admin/pengguna}">Pengguna</a><a th:href="@{/admin/aktivitas}">Log aktivitas</a></nav>
+</body></html>

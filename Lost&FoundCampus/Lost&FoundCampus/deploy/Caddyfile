@@ -1,0 +1,8 @@
+# Replace campusfound.example.ac.id with the actual DNS name before deployment.
+campusfound.example.ac.id {
+    encode zstd gzip
+    request_body {
+        max_size 7MB
+    }
+    reverse_proxy 127.0.0.1:8080
+}

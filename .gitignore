@@ -1,0 +1,14 @@
+**/target/
+**/.m2/
+**/data/
+**/*.log
+**/*.pid
+**/.env
+**/.env.*
+!**/.env.example
+**/*.mv.db
+**/*.trace.db
+**/.idea/
+**/.vscode/
+**/maven.zip
+.DS_Store

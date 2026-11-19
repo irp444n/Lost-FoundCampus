@@ -1,5 +1,7 @@
 # Praktikum Basis Data Lost and Found Campus
 
+Untuk melihat query dari awal, gunakan [paket query untuk dosen](paket-query-dosen/BACA-DULU.md): struktur web V1–V8, INSERT data contoh, SELECT/JOIN, UPDATE/DELETE, transaksi, dan objek SQL lanjutan. Paket ini memakai database baru `campus_sql_demo`.
+
 ## Membuka demonstrasi yang sudah disiapkan
 
 Di HeidiSQL, buka koneksi MySQL Laragon, pilih **campus_rps_lab**, lalu buka tab **Query**. Pada komputer proyek, data contoh dan objek latihan sudah terpasang. Jalankan perintah berikut. Hasilnya satu laporan kehilangan bernama **Kunci loker contoh** di Perpustakaan.
@@ -13,7 +15,7 @@ Untuk mengulang semua demonstrasi data, jalankan seluruh [03-data-dan-query.sql]
 
 ## Menyiapkan lab di komputer lain
 
-Gunakan sesi administrator MySQL 8.4 di HeidiSQL. Jalankan [01-buat-lab.sql](01-buat-lab.sql) untuk membuat database latihan baru. Pilih **campus_rps_lab**, kemudian jalankan berkas pada [folder migrasi](../src/main/resources/db/migration/) mulai dari V1 hingga V6, berurutan dan masing-masing sekali. Di lab ini tabel dibuat langsung dari SQL sebagai latihan DDL. Pada database operasional web, Flyway yang menjalankan migrasi.
+Gunakan sesi administrator MySQL 8.4 di HeidiSQL. Jalankan [01-buat-lab.sql](01-buat-lab.sql) untuk membuat database latihan baru. Pilih **campus_rps_lab**, kemudian jalankan berkas pada [folder migrasi](../src/main/resources/db/migration/) mulai dari V1 hingga V8, berurutan dan masing-masing sekali. Di lab ini tabel dibuat langsung dari SQL sebagai latihan DDL. Pada database operasional web, Flyway yang menjalankan migrasi.
 
 1. Jalankan [02-objek-lab.sql](02-objek-lab.sql) untuk membuat view laporan terbuka, function, procedure, tabel audit latihan, dan trigger.
 2. Jalankan [03-data-dan-query.sql](03-data-dan-query.sql) untuk mengisi data sintetis, mencari barang, melihat indeks, dan mempraktikkan transaksi.

@@ -14,7 +14,7 @@
 <div class="navlinks">
 <a th:href="@{/}">Cari barang</a><a th:href="@{/lapor}">Buat laporan</a>
 <th:block th:if="${viewer != null}">
-<a th:href="@{/riwayat}">Riwayat saya</a><a th:href="@{/notifikasi}">Notifikasi <span class="unread" th:if="${unread > 0}" th:text="${unread}"></span></a>
+<a th:href="@{/riwayat}">Riwayat saya</a><a th:if="${!viewer.admin}" th:href="@{/diskusi}">Chat barang</a><a th:href="@{/notifikasi}">Notifikasi <span class="unread" th:if="${unread > 0}" th:text="${unread}"></span></a>
 <a th:if="${viewer.admin}" th:href="@{/admin}">Panel petugas</a>
 <form th:action="@{/logout}" method="post"><button class="link-button" type="submit">Keluar</button></form>
 </th:block>
@@ -31,9 +31,9 @@
 <div th:unless="${covers.containsKey(r.id)}" class="placeholder"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M10 15l14-7 14 7v20l-14 7-14-7zM10 15l14 8 14-8M24 23v19M17 11l14 8v8"/></svg><span>Foto belum tersedia</span></div>
 </div>
 <div class="card-body"><div class="card-top"><span class="badge" th:classappend="${r.kind}" th:text="${r.kind.label}"></span><span class="muted small" th:text="${r.code}"></span></div>
-<h3><a th:href="@{/laporan/{id}(id=${r.id})}" th:text="${r.title}"></a></h3>
+<h3><a class="card-link" th:href="@{/laporan/{id}(id=${r.id})}" th:aria-label="${'Lihat detail ' + r.title + ' (' + r.code + ')'}" th:text="${r.title}"></a></h3>
 <div class="card-meta"><span th:text="${r.category.name}"></span><span th:text="${r.location.name + ' · ' + #temporals.format(r.occurredAt,'dd MMM yyyy')}"></span></div>
-<div class="card-bottom"><span class="badge" th:classappend="${r.status}" th:text="${r.status.label}"></span><a th:href="@{/laporan/{id}(id=${r.id})}" th:aria-label="${'Lihat detail ' + r.title}">Detail →</a></div></div>
+<div class="card-bottom"><span class="badge" th:classappend="${r.status}" th:text="${r.status.label}"></span><span class="card-detail" aria-hidden="true">Detail →</span></div></div>
 </article>
 <div th:fragment="claimTable" class="table-wrap"><table><thead><tr><th>Klaim</th><th>Barang</th><th>Diajukan</th><th>Status</th></tr></thead>
 <tbody><tr th:each="c : ${claims}"><td><a th:href="@{/klaim/{id}(id=${c.id})}" th:text="${c.code}"></a></td><td th:text="${c.found.title}"></td><td th:text="${#temporals.format(c.createdAt,'dd MMM yyyy HH:mm') + ' WIB'}"></td><td><span class="badge" th:classappend="${c.status}" th:text="${c.status.label}"></span></td></tr>

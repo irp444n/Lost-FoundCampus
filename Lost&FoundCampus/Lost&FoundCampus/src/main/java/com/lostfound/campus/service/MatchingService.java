@@ -11,9 +11,11 @@ public class MatchingService {
     public record Score(int value, String reasons) {}
     private final ReportRepository reports; private final MatchSuggestionRepository matches;
     private final Events events; private final int threshold;
+    private final RuangDiskusi diskusi;
     public MatchingService(ReportRepository reports, MatchSuggestionRepository matches, Events events,
-                           @Value("${app.match-threshold:50}") int threshold) {
+                           @Value("${app.match-threshold:50}") int threshold,RuangDiskusi diskusi) {
         this.reports=reports; this.matches=matches; this.events=events; this.threshold=threshold;
+        this.diskusi=diskusi;
         if (threshold<0 || threshold>100) throw new IllegalArgumentException("MATCH_THRESHOLD harus 0–100.");
     }
     public Score score(Report lost, Report found) {
@@ -43,9 +45,10 @@ public class MatchingService {
           .forEach(c -> {
               MatchSuggestion m=new MatchSuggestion(); m.setLost(c.lost()); m.setFound(c.found());
               m.setScore(c.score().value()); m.setReasons(c.score().reasons()); matches.save(m);
+              long ruangId=diskusi.pastikan(c.lost(),c.found());
               if (!notify) return;
-              events.notify(c.lost().getOwner(),"Ada saran kecocokan untuk "+c.lost().getCode()+".","/laporan/"+c.lost().getId());
-              events.notify(c.found().getOwner(),"Ada saran kecocokan untuk "+c.found().getCode()+".","/laporan/"+c.found().getId());
+              events.notify(c.lost().getOwner(),"Ada saran kecocokan untuk "+c.lost().getCode()+". Diskusikan ciri barang dengan penemu.","/diskusi/"+ruangId);
+              events.notify(c.found().getOwner(),"Ada saran kecocokan untuk "+c.found().getCode()+". Diskusikan ciri barang dengan pemilik.","/diskusi/"+ruangId);
           });
     }
 }

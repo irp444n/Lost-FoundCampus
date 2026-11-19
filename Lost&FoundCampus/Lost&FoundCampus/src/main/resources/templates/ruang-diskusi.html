@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Diskusi barang')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <a th:href="@{/diskusi}">← Semua diskusi</a>
+    <h1>Diskusi kecocokan barang</h1>
+    <p class="muted" th:text="${ruang.pemilik() + ' dan ' + ruang.penemu()}"></p>
+  </div>
+  <section class="panel">
+    <div class="form-grid">
+      <div><span class="small muted">Laporan kehilangan</span><h2 th:text="${ruang.barangHilang()}"></h2>
+        <a th:if="${ruang.dapatMelihatLaporan(ruang.statusHilang(),ruang.pemilikId(),viewer)}" th:href="@{/laporan/{id}(id=${ruang.lostId()})}">Buka laporan kehilangan</a></div>
+      <div><span class="small muted">Laporan temuan</span><h2 th:text="${ruang.barangTemuan()}"></h2>
+        <a th:if="${ruang.dapatMelihatLaporan(ruang.statusTemuan(),ruang.penemuId(),viewer)}" th:href="@{/laporan/{id}(id=${ruang.foundId()})}">Buka laporan temuan</a></div>
+    </div>
+    <p>Bicarakan ciri khusus dan waktu kejadian untuk memeriksa kecocokan. Pemilik mengajukan bukti kepemilikan melalui klaim agar petugas dapat memverifikasinya.</p>
+    <p class="badge" th:text="${ruang.statusDiskusi()}"></p>
+    <a class="btn secondary" th:if="${ruang.claimId() != null}" th:href="@{/klaim/{id}(id=${ruang.claimId()})}">Lihat klaim</a>
+    <a class="btn" th:if="${ruang.claimId() == null and ruang.dapatMengirim() and viewer.idPengguna == ruang.pemilikId()}"
+       th:href="@{/laporan/{id}(id=${ruang.foundId()})} + '#ajukan-klaim'">Ajukan klaim dengan bukti</a>
+  </section>
+  <section class="panel" id="pesan">
+    <h2>Percakapan</h2>
+    <div class="actions">
+      <a th:if="${pesan.sebelum() != null}" th:href="@{/diskusi/{id}(id=${ruang.id()},sebelum=${pesan.sebelum()})} + '#pesan'">Pesan sebelumnya</a>
+      <a th:href="@{/diskusi/{id}(id=${ruang.id()})} + '#pesan'">Muat pesan terbaru</a>
+    </div>
+    <p class="muted" th:if="${pesan.daftar().isEmpty()}">Belum ada pesan. Sampaikan pertanyaan tentang ciri barang kepada pelapor pasangan.</p>
+    <article class="private-box" th:each="p : ${pesan.daftar()}">
+      <strong th:text="${p.nama()}"></strong>
+      <time class="small muted" th:text="${#temporals.format(p.dikirim(),'dd MMM yyyy HH:mm')}"></time>
+      <p class="description" th:text="${p.isi()}"></p>
+    </article>
+    <form th:if="${ruang.dapatMengirim()}" method="post" th:action="@{/diskusi/{id}/pesan(id=${ruang.id()})}">
+      <input type="hidden" name="requestId" th:value="${requestId}">
+      <div class="field"><label for="isi">Pesan untuk pelapor pasangan</label><textarea id="isi" name="isi" maxlength="1000" required></textarea></div>
+      <button type="submit" class="btn">Kirim pesan</button>
+    </form>
+    <p class="muted" th:unless="${ruang.dapatMengirim()}">Diskusi sudah ditutup. Kamu tetap dapat membaca riwayat percakapan ini.</p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body></html>
+

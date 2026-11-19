@@ -206,7 +206,8 @@ class CampusIntegrationTest {
         assertThatThrownBy(()->claimService.act(c.getId(),"complete","","",admin)).isInstanceOf(IllegalArgumentException.class);
         claimService.act(c.getId(),"complete","","Nama Penerima",admin);
         assertThat(claimService.get(c.getId()).getStatus()).isEqualTo(ClaimStatus.COMPLETED);
-        mvc.perform(post("/klaim/"+c.getId()+"/rating").with(user(finder.getEmail())).with(csrf()).param("skor","5")).andExpect(status().isForbidden());
+        mvc.perform(post("/klaim/"+c.getId()+"/rating").with(user(finder.getEmail())).with(csrf()).param("skor","5").param("ulasan","Pemilik tepat waktu"))
+            .andExpect(redirectedUrl("/klaim/"+c.getId()));
         mvc.perform(post("/klaim/"+c.getId()+"/rating").with(user(owner.getEmail())).with(csrf()).param("skor","6")).andExpect(status().isBadRequest());
         mvc.perform(post("/klaim/"+c.getId()+"/rating").with(user(owner.getEmail())).with(csrf()).param("skor","5").param("ulasan","Pelayanan cepat")).andExpect(redirectedUrl("/klaim/"+c.getId()));
         mvc.perform(post("/klaim/"+c.getId()+"/rating").with(user(owner.getEmail())).with(csrf()).param("skor","4")).andExpect(status().isBadRequest());

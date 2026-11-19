@@ -21,9 +21,11 @@ import java.util.*;
 @Controller
 public class ReportController {
     private final ReportService service; private final ReportSearch search; private final Accounts accounts;
+    private final RatingService ratings;
     private final ReportRepository reports; private final ReportPhotoRepository photos; private final MatchSuggestionRepository matches;
     public ReportController(ReportService service,ReportSearch search,Accounts accounts,ReportRepository reports,
-                            ReportPhotoRepository photos,MatchSuggestionRepository matches) {
+                            ReportPhotoRepository photos,MatchSuggestionRepository matches,RatingService ratings) {
+        this.ratings=ratings;
         this.service=service;this.search=search;this.accounts=accounts;this.reports=reports;this.photos=photos;this.matches=matches;
     }
     @GetMapping("/")
@@ -52,6 +54,7 @@ public class ReportController {
     @GetMapping("/laporan/{id}") public String detail(@PathVariable Long id,Authentication auth,Model model) {
         Report r=service.get(id);Pengguna user=accounts.optional(auth);service.requireVisible(r,user);
         model.addAttribute("report",r);model.addAttribute("photoIds",photos.idsForReport(id));
+        model.addAttribute("reputasiPelapor",ratings.ringkasan(r.getOwner().getIdPengguna()));
         boolean manager=service.manages(r,user);model.addAttribute("manager",manager);
         model.addAttribute("suggestions",manager?matches.forReport(id,PageRequest.of(0,10)):List.of());
         model.addAttribute("myLost",user!=null && !user.isAdmin() && r.getKind()==ReportKind.FOUND && r.isOpen() && !service.owns(r,user)

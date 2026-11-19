@@ -46,7 +46,13 @@ public class MemberController {
         Pengguna user=accounts.require(auth);Claim c=claimService.get(id);claimService.requireVisible(c,user);
         model.addAttribute("claim",c);
         if (percakapan.dapatMembaca(c,user)) model.addAttribute("percakapan",percakapan.baca(c,user,sebelum));
-        model.addAttribute("rating",ratings.lihat(id).orElse(null));
+        model.addAttribute("ratingLayanan",ratings.lihat(id).orElse(null));
+        model.addAttribute("ratingSaya",ratings.lihatDari(id,user.getIdPengguna()).orElse(null));
+        model.addAttribute("pasanganPenilaian",ratings.pasangan(c,user).orElse(null));
+        model.addAttribute("ratingDariPasangan",ratings.pasangan(c,user)
+            .flatMap(p -> ratings.lihatDari(id,p.getIdPengguna())).orElse(null));
+        model.addAttribute("reputasiPemilik",ratings.ringkasan(c.getLost().getOwner().getIdPengguna()));
+        model.addAttribute("reputasiPenemu",ratings.ringkasan(c.getFound().getOwner().getIdPengguna()));
         model.addAttribute("claimant",c.getLost().getOwner().getIdPengguna().equals(user.getIdPengguna()));
         model.addAttribute("showContacts",user.isAdmin() || c.getStatus()==ClaimStatus.APPROVED || c.getStatus()==ClaimStatus.COMPLETED);
         return "klaim";

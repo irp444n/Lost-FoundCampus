@@ -40,12 +40,21 @@ Validasi format domain memeriksa domain alamat yang didaftarkan.
 1. Petugas menyesuaikan kategori dan nama gedung melalui **Kategori & lokasi**. Data awal lokasi bersifat umum, bukan daftar gedung UNS yang telah diverifikasi.
 2. Mahasiswa mendaftar dan langsung dapat masuk.
 3. Pelapor membuat laporan kehilangan atau penemuan. Penemuan wajib memiliki foto dan catatan penyimpanan.
-4. Sistem menyimpan laporan dan saran kecocokan; kedua pihak mendapat notifikasi.
-5. Pemilik memilih laporan kehilangan miliknya saat mengajukan klaim pada barang temuan. Bukti harus 30–2000 karakter.
+4. Foto, judul, dan seluruh area kartu barang dapat diklik untuk membuka detail. Sistem menyimpan saran kecocokan beserta alasannya; kedua pihak mendapat notifikasi dan ruang chat pasangan laporan.
+5. Buka **Chat barang** di menu atau **Chat untuk validasi** pada saran kecocokan. Pemilik dan penemu dapat membandingkan ciri barang sebelum klaim dibuat. Jika cocok, pemilik memilih laporan kehilangan miliknya saat mengajukan klaim pada barang temuan. Bukti harus 30–2000 karakter.
 6. Kedua laporan dikunci selama klaim berlangsung. Petugas membandingkan bukti dengan ciri rahasia penemu.
 7. Penolakan harus disertai alasan dan membuka kembali kedua laporan. Pengaju dapat menarik klaim yang belum diperiksa.
-8. Setelah disetujui, pemilik dan penemu dapat melihat kontak atau berkirim pesan di halaman klaim untuk menyepakati serah terima. Penerima pesan mendapat notifikasi. Petugas mencatat nama penerima dan menyelesaikan klaim. Riwayat percakapan tetap bisa dibaca oleh kedua peserta.
+8. Setelah disetujui, pemilik dan penemu dapat melihat kontak dan melanjutkan chat pasangan laporan untuk menyepakati serah terima. Penerima pesan mendapat notifikasi. Petugas mencatat nama penerima dan menyelesaikan klaim. Riwayat percakapan tetap bisa dibaca oleh kedua peserta.
 9. Laporan selesai/dibatalkan hilang dari pencarian publik dan tetap tersedia di riwayat sesuai hak akses.
+10. Setelah serah terima selesai, pemilik dan penemu masing-masing dapat memberi satu penilaian 1–5 dan ulasan opsional kepada pihak lainnya melalui halaman klaim. Rata-rata serta jumlah penilaian pengguna ditampilkan pada detail laporan dan halaman klaim.
+
+### Chat kecocokan dan penilaian pengguna
+
+Satu pasangan laporan memiliki satu ruang chat, termasuk saran kecocokan yang sudah ada sebelum pembaruan. Hanya kedua pelapor dapat membaca dan mengirim pesan. Pesan maksimal 1.000 karakter, ditampilkan dalam halaman berisi 20 pesan, dan dapat diperbarui melalui **Muat pesan terbaru**. Pengiriman ulang form yang sama tidak menggandakan pesan atau notifikasi. Chat belum memakai pembaruan otomatis secara real-time.
+
+Chat terbuka ketika kedua laporan masih terbuka atau klaim pasangan tersebut menunggu pemeriksaan/disetujui. Sesudah klaim selesai, ditolak, ditarik, atau salah satu laporan diproses pada pasangan lain, chat menjadi riwayat yang hanya bisa dibaca. Diskusi membantu pemeriksaan ciri barang; keputusan verifikasi dan pencatatan serah terima tetap dilakukan petugas.
+
+Penilaian ditujukan kepada pengguna pasangan klaim dan penerimanya ditentukan server. Pengguna luar tidak dapat menilai, dan penilaian tidak dapat dikirim dua kali untuk klaim yang sama. Penilaian layanan versi lama tetap tersimpan terpisah serta tidak dimasukkan ke rata-rata reputasi pengguna. Percakapan klaim versi lama juga tetap dapat dibaca di halaman klaim.
 
 Pasangan laporan yang pernah diklaim tidak dapat diajukan ulang secara mandiri. Pengajuan ulang oleh petugas belum disediakan di versi ini; verifikasi bukti secara teliti sebelum menolak.
 
@@ -68,7 +77,7 @@ mvn -B -ntp verify
 java -jar target/campus-0.0.1-SNAPSHOT.jar
 ```
 
-Tes integrasi memeriksa registrasi/login, domain UNS, CSRF, otorisasi, validasi foto, kerahasiaan dan escaping, edit/version, pencarian/paginasi, pencocokan, transisi klaim, klaim bersamaan, aktivasi akun, serta rendering halaman. Tes rate limiter memastikan respons 429 dan Retry-After.
+Tes integrasi memeriksa registrasi/login, domain UNS, CSRF, otorisasi, validasi foto, kerahasiaan dan escaping, edit/version, pencarian/paginasi, pencocokan, chat pasangan laporan, penilaian dua arah, transisi klaim, klaim bersamaan, aktivasi akun, serta rendering halaman. Tes rate limiter memastikan respons 429 dan Retry-After.
 
 Profil test menggunakan H2 in-memory. Untuk menguji MySQL, siapkan **database kosong khusus tes**, lalu set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, dan `SPRING_DATASOURCE_PASSWORD` sebelum menjalankan `mvn test`. **Jangan arahkan tes ke database produksi**; tes menghapus data fixture.
 

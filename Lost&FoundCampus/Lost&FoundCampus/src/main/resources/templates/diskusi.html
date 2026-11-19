@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Diskusi kecocokan')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main id="main" class="wrap">
+  <div class="page-head"><h1>Diskusi kecocokan</h1><p class="muted">Bicarakan ciri barang dengan pelapor pasangan sebelum mengajukan klaim.</p></div>
+  <div th:replace="~{fragments :: alerts}"></div>
+  <section class="panel">
+    <p th:if="${ruangan.isEmpty()}" class="muted">Ruang diskusi muncul ketika sistem menemukan kecocokan laporanmu.</p>
+    <article th:each="r : ${ruangan}" class="private-box">
+      <h2><a th:href="@{/diskusi/{id}(id=${r.id()})}" th:text="${r.barangHilang() + ' — ' + r.barangTemuan()}"></a></h2>
+      <p th:text="${r.pemilik() + ' dan ' + r.penemu()}"></p>
+      <p class="small muted" th:text="${r.dapatMengirim() ? 'Diskusi terbuka' : 'Riwayat diskusi'}"></p>
+    </article>
+  </section>
+  <nav class="pagination" aria-label="Halaman diskusi">
+    <a th:if="${page > 0}" th:href="@{/diskusi(page=${page-1})}">← Sebelumnya</a>
+    <span th:text="${page+1}"></span>
+    <a th:if="${berikutnya}" th:href="@{/diskusi(page=${page+1})}">Berikutnya →</a>
+  </nav>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body></html>
+

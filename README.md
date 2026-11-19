@@ -10,8 +10,8 @@ Untuk komputer Windows, mulai dari [Laragon dan HeidiSQL](Lost%26FoundCampus/Los
 
 - Registrasi domain **student.uns.ac.id**, akun langsung aktif, login berbasis BCrypt, logout, pembatasan percobaan, dan proteksi CSRF.
 - Laporan kehilangan/penemuan, unggah foto, ubah/batalkan, pencarian dengan filter dan paginasi.
-- Saran kecocokan beserta alasan, notifikasi dalam aplikasi, dan riwayat.
-- Klaim dengan bukti privat, persetujuan/penolakan petugas, percakapan pemilik dan penemu, pencatatan serah terima, dan penilaian.
+- Kartu barang dapat diklik seluruhnya untuk membuka detail; saran kecocokan dilengkapi alasan, notifikasi, dan ruang chat privat antara kedua pelapor sejak laporan cocok.
+- Klaim dengan bukti privat, persetujuan/penolakan petugas, pencatatan serah terima, serta rating dua arah dan reputasi pengguna setelah klaim selesai.
 - Transaksi dan penguncian baris untuk mencegah dua klaim aktif pada barang yang sama.
 - Panel petugas untuk kategori/lokasi, aktivasi pengguna, seluruh laporan, dan log aktivitas.
 - Tampilan responsif berbahasa Indonesia dengan aset lokal, tanpa dependensi CDN.

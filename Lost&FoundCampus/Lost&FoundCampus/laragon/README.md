@@ -27,7 +27,9 @@ LIMIT 20;
 | Daftar kategori dan lokasi | master_option | Buka menu kategori/lokasi di panel petugas. Nilai kind membedakan kategori dan lokasi. |
 | Kehilangan, temuan, dan foto | report, report_photo | Form laporan menangani validasi dan foto. Kolom kind berisi LOST atau FOUND. |
 | Pasangan laporan dan klaim | match_suggestion, claim | Petugas menyetujui atau menolak lewat detail klaim agar kedua laporan ikut diperbarui dalam satu transaksi. |
-| Pesan, penilaian, dan pemberitahuan | pesan_klaim, rating, notification | Pemilik dan penemu berkirim pesan setelah persetujuan. Rating diberikan setelah serah terima. |
+| Chat kecocokan | ruang_diskusi, pesan_diskusi | Ruang menghubungkan lost_id dan found_id. Kedua pelapor dapat berdiskusi sejak muncul saran kecocokan melalui **Chat barang**. |
+| Penilaian pengguna dan pemberitahuan | penilaian_pengguna, notification | Rating 1–5 diberikan kedua pihak setelah serah terima. pemberi_id dan penerima_id menunjuk pengguna terkait. |
+| Riwayat versi sebelumnya | pesan_klaim, rating | Percakapan klaim serta penilaian layanan lama tetap disimpan; rating lama tidak dihitung sebagai reputasi pengguna. |
 | Riwayat tindakan dan versi struktur | activity, flyway_schema_history | Periksa catatan tindakan atau migrasi yang berhasil. Perubahan struktur web dibuat melalui migrasi berurutan. |
 
 Untuk mencoba INSERT, UPDATE, DELETE, GRANT, dan ROLLBACK, pakai [database latihan RPS](../basis-data/README.md). Akun aplikasi mempunyai hak hanya di database aplikasi. Saat menggunakan akun pengelola di HeidiSQL, periksa database yang dipilih sebelum menjalankan perintah.

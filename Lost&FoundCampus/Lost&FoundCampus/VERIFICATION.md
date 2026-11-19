@@ -1,5 +1,20 @@
 # Hasil verifikasi
 
+## Kartu barang, chat kecocokan, dan rating pengguna · 19 November 2026
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Maven H2 dan MySQL Laragon 8.4.3 | Masing-masing 32 pengujian lulus, termasuk 8 pengujian ruang diskusi dan 4 pengujian rating pengguna. Database dan akun MySQL sementara dibersihkan setelah pengujian. |
+| Chat sebelum klaim | Ruang dibuat dari kecocokan. Kedua pelapor dapat membaca/mengirim; pihak luar dan petugas tidak dapat membuka isi chat. CSRF, escaping, pesan kosong/terlalu panjang, serta pengiriman ulang diuji. |
+| Pengiriman dan pembukaan serentak | Permintaan yang sama menghasilkan satu pesan, satu notifikasi, dan satu ruang per pasangan laporan. Perhitungan ulang kecocokan mempertahankan riwayat. |
+| Penutupan chat | Klaim selesai/ditolak/ditarik, laporan dibatalkan, dan penggunaan barang oleh klaim pasangan lain diuji. Riwayat tetap dapat dibaca. |
+| Rating dua arah | Pemilik dan penemu masing-masing dapat menilai sekali setelah klaim selesai. Pengguna luar, penilaian diri, nilai di luar 1–5, dan duplikasi ditolak. Rating layanan lama tidak diubah dan tidak masuk agregat reputasi. |
+| Browser Edge | Dua akun sintetis mendaftar, menerbitkan kehilangan/temuan, mengeklik foto kartu, bertukar pesan sebelum klaim, mengajukan klaim, menerima persetujuan/serah terima petugas, lalu saling menilai 5 dan 4. Rata-rata, jumlah rating, dan riwayat chat diperiksa. |
+| Tata letak | Beranda, detail laporan, daftar diskusi, ruang chat, dan klaim diperiksa pada lebar 390 dan 1440 piksel tanpa luapan horizontal. Screenshot chat desktop dan rating mobile diperiksa. |
+| Pemasangan lokal | Database dan JAR lama dicadangkan. Migrasi V7/V8 berhasil, 4 akun dan 4 laporan tetap ada, serta satu saran kecocokan lama memperoleh ruang chat. Beranda localhost:8080 memberi HTTP 200 dengan kartu yang bisa diklik. |
+
+Pengujian browser memakai server dan H2 sementara pada port 18085. Tidak ada akun atau laporan pengujian yang ditambahkan ke data aplikasi utama. Chat menyediakan tombol **Muat pesan terbaru**, belum pembaruan otomatis secara real-time.
+
 ## Versi final lokal · 17 November 2026
 
 | Pemeriksaan | Hasil |
